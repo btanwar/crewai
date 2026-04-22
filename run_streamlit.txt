@@ -1,0 +1,9 @@
+@echo off
+cd /d %~dp0
+
+REM Prefer the local venv if it exists.
+if exist ".venv\Scripts\python.exe" (
+	".venv\Scripts\python.exe" -m streamlit run app.py
+) else (
+	streamlit run app.py
+)

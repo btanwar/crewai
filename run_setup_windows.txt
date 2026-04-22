@@ -1,0 +1,12 @@
+Set-Location $PSScriptRoot
+
+# Create venv
+py -m venv .venv
+
+# Activate
+. .\.venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+Copy-Item .env.example .env -ErrorAction SilentlyContinue
+
+Write-Host "Setup complete. Edit .env, then run: streamlit run app.py"
